@@ -8,7 +8,7 @@ Welcome to the PyMoIP wiki!
 # 3) Phantom PSTN line
 ![Basic phantom line](https://github.com/64rulez/PyMoIP/blob/master/LigneFant%C3%B4me.PNG)
 
-* Actually, I use two 9V battery 6F22 and a 1/4w 330 ohms resistor with good succes (should not excess 0.02 amp).
+* Actually, I use two 9V battery 6F22 in serial and a 1/4w 330 ohms resistor with good succes (should not excess 0.02 amp).
 * See here for the cabling of a French [T connector](https://fr.wikipedia.org/wiki/Prise_en_T) - only points 1 and 3 are to be used.
 
 # 4) Tested modems
