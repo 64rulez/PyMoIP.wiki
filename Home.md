@@ -11,7 +11,7 @@ Welcome to the PyMoIP wiki!
 * Actually, I use two 9V battery 6F22 in serial and a 1/4w 330 ohms resistor with good succes (should not excess 0.02 amp).
 * See here for the cabling of a French [T connector](https://fr.wikipedia.org/wiki/Prise_en_T) - only points 1 and 3 are to be used.
 
-# 4) Tested modems
+# 4) Tested V23 capable modems
 * US-Robotics Sportster Flash
 * 3COM US-Robotics FAX Modem
 * 3COM US-Robotics 56K Message Modem
