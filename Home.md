@@ -1,6 +1,7 @@
 Welcome to the PyMoIP wiki!
 
 # 1) Read the ReadMe file
+### Any comments, requet or suggestion to 64rulez at gmail.com
 # 2) USB-FTDI minitel cable
 # 3) Phantom PSTN line
 
