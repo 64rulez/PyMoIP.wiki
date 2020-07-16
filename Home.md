@@ -4,7 +4,8 @@ Welcome to the PyMoIP wiki!
 ### Any comments, request or suggestion to 64rulez at gmail dot com
 
 # 2) USB-FTDI minitel cable
-
+* [A nice explaination here](http://pila.fr/wordpress/?p=361)
+* [A kit available here](http://toutelectrique46.ddns.net/shop2/index.php?route=product/product&product_id=51) and [already built here](http://toutelectrique46.ddns.net/shop2/index.php?route=product/product&product_id=50)
 # 3) Phantom PSTN line
 ![Basic phantom line](https://github.com/64rulez/PyMoIP/blob/master/LigneFant%C3%B4me.PNG)
 
