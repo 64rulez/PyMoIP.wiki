@@ -68,8 +68,8 @@ It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump,
 - This folder must be Read/Write and persistant (not cleared when host reboots)
 - Written data (and data write rate) to this folder should remain low but volume may increase in time
 - PyMoIP Gateway related files in this folder :
-  * PyMoIP Gateway configuration file : 'GatewayConfig.json'
   * PyMoIP Gateway banned file : 'banned.json' (Note : This file is copied to '/tmp' folder by start script and copied back from '/tmp' folder by stop script. As a side effect, banned/unbanned @IP aren't kept in case of system crash, system shutdown, or unclean [CTRL+C, kill -9] stop of the gateway)
+  * PyMoIP Gateway configuration file : 'GatewayConfig.json'
   * PyMoIP Gateway DumpData files : DumpData_<GatewayLaunchNumber>_<GatewayUserSessionNumber>.dmp files, created when option "DumpData" is true (Note : Not designed to go to '/tmp' folder but a risk to corrupt the filesystem)
 
 **Teletel server instance** : Refers mostly to 'Default videotext server'. This WebSocket videotext server is supposed to be running PyMoIP Server and module_teletel.py, have a command channel port openned for direct communication with the Gateway and allow redirections.
