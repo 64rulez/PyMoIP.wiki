@@ -22,7 +22,7 @@ Recommended : Telnet (for display console)
 
 ## 1. Usage
 
-usage: __main__.py [-h] [--ws PORT] [--tcp PORT] [--display PORT] [-i IP]
+usage: python3 -m Gateway [-h] [--ws PORT] [--tcp PORT] [--display PORT] [-i IP]
                    [-c URI] [-v URI] [-p PING] [-b PROTO] [-n SWITCH]
                    [-g PATH] [-l PATH]
 
