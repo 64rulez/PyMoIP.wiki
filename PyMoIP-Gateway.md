@@ -30,7 +30,7 @@ Arguments:
 *  -g PATH, --configpath PATH
                         Path to configuration file (with a tailling '/') (must be RW, defaults to './Gateway/')
 *  -l PATH, --logpath PATH
-                        Path to log file (with a tailling '/') (must be RW, defaults to '/home/pi/dir/')
+                        Path to log file (with a tailling '/') (must be RW, defaults to '/home/pi/PyMoIP_dir/')
 
 
 It is recommended to launch PyMoIP programs [Gateway, Server] with the script 'startvdt.sh'.
