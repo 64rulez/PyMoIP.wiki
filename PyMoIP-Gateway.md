@@ -47,5 +47,5 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 
 **Gateway** : Refers mostly to 'PyMoIP Gateway' program.
 
-**Teletel server instance** : Refers mostly to 'Default videotext server'. This WebSocket videotext server is supposed to be running PyMoIP Server and module_minitel.py, have a command channel port openned for direct communication with the Gateway and allow redirections.
+**Teletel server instance** : Refers mostly to 'Default videotext server'. This WebSocket videotext server is supposed to be running PyMoIP Server and module_teletel.py, have a command channel port openned for direct communication with the Gateway and allow redirections.
 
