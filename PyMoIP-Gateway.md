@@ -1,6 +1,25 @@
 
 # PyMoIP Gateway Wiki
 ***
+## 0. Prerequisites
+
+* python3 3.7 or more
+
+pyserial module :
+
+    python3 -m pip install pyserial
+
+websockets module :
+
+    python3 -m pip install 
+
+Recommended : Telnet (for display console)
+
+    sudo apt-get install telnet
+
+
+
+
 ## 1. Usage
 
 usage: __main__.py [-h] [--ws PORT] [--tcp PORT] [--display PORT] [-i IP]
@@ -81,7 +100,7 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 
 ## 4. Parameter file
 
-It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple)
+It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple) [but defaults to './Gateway/']
 
 "GatewayExecCount": 5
 - Mandatory parameter
@@ -97,22 +116,30 @@ It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump,
 
 "DumpDataPath": "~/PyMoIP_dir/"
 - Mandatory parameter when "DumpData"==true
-- Defaults to "~/PyMoIP_dir/"
+- Defaults to "~/PyMoIP_dir/Dumps/"
 - Read at each Gateway launch
 
 ## 5. Glossary
 
 **Default videotext server** : Refers mostly to 'Teletel server instance'. This is the WebSocket videotext server that PyMoIP Gateway will contact and try to connect to the arriving user. It's defined by parameters in the command line.
 
+**Display server** : For administration usage.
+- Show the trace of starting/ending sessions in real time
+- Show the definition of timeouts
+- Show the current usage status
+- Show available command (h)
+
 **Dump, logs & config folder** : Refers to a folder that keeps configuration, dump and logs files for PyMoIP.
 - This folder must be Read/Write and persistant (not cleared when host reboots)
 - Written data (and data write rate) to this folder should remain low but volume may increase in time
 - PyMoIP Gateway related files in this folder :
   * PyMoIP Gateway banned file : 'banned.json' (Note : This file is copied to '/tmp' folder by start script and copied back from '/tmp' folder by stop script. As a side effect, banned/unbanned @IP aren't kept in case of system crash, system shutdown, or unclean [CTRL+C, kill -9] stop of the gateway)
-  * PyMoIP Gateway configuration file : 'GatewayConfig.json'
-  * PyMoIP Gateway DumpData files : DumpData_<GatewayLaunchNumber>_<GatewayUserSessionNumber>.dmp files, created when option "DumpData" is true (Note : Not designed to go to '/tmp' folder but a risk to corrupt the filesystem)
+  * PyMoIP Gateway configuration file : 'GatewayConfig.json' [possibly]
+  * PyMoIP Gateway log file : 'PyMoIP_gateway.log' (*)
+  * PyMoIP Gateway DumpData files : DumpData_<GatewayLaunchNumber>_<GatewayUserSessionNumber>.dmp files, created when option "DumpData" is true (*)
 
 **Gateway** : Refers mostly to 'PyMoIP Gateway' program.
 
 **Teletel server instance** : Refers mostly to 'Default videotext server'. This WebSocket videotext server is supposed to be running PyMoIP Server and module_teletel.py, have a command channel port openned for direct communication with the Gateway and allow redirections.
 
+(*) (Note : Not designed to go to '/tmp' folder but a risk to corrupt the filesystem exists in case of very bad crash)
