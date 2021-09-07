@@ -1,6 +1,6 @@
-'PyMoIP script' should be present in 'SCRIPTDIR' folder. It requires no customization but needs a "ServerList" file (see bellow).
+'PyMoIP script' should be present in 'SCRIPTDIR' folder. It requires no customization but needs a "ServerList" file in the same folder (see bellow).
 
-'Start script', 'Stop script', and 'Restart script' should to be present in the home folder and customized as follow :
+'Start script', 'Stop script', and 'Restart script' should to be present in your home folder and customized as follow :
 
     SCRIPTDIR="PyMoIP_dir"
     # Any folder from (your home folder) where to find "PyMoIP_script.sh" script and "ServerList" file.
@@ -78,8 +78,8 @@ Script **restartvdt.sh** contents :
 # PyMoIP script
 
 Purpose :
-* Start or stop an instance of 'PyMoIP-Server' program your custom params [defined into 'ServerList' flat file]
-* Start or stop all instances of 'PyMoIP-Server' program your custom params [defined into 'ServerList' flat file]
+* Start or stop an instance of 'PyMoIP-Server' program with your custom params [defined into 'ServerList' flat file]
+* Start or stop all instances of 'PyMoIP-Server' program with your custom params [defined into 'ServerList' flat file]
 
 (Mostly to be called by startvdt.sh and stopvdt.sh)
 
@@ -149,12 +149,15 @@ Keep details of your custom params for each instance of 'PyMoIP-Server'
 
 Each line represents a PyMoIP-Server instance.
 
-Instances may be disabled with a 0 as first field
-Instances may be enabled with a 1 as first field
+* Instances may be disabled with a 0 as first field [never started/stopped by start/stop scripts]
+* Instances may be enabled with a 1 as first field [started/stopped by start/stop scripts]
+* Instance port is defined at second field and also used by **stopvdt.sh** script (kill -9)
+* Other fields are directly passed to 'PyMoIP-server'
+* Tailling dot of third field is needed for 'PyMoIP-server'
 
 Sample :
 
     1:8765:-a:Server.arbo_teletel.:-i:127.0.0.1:-s:"Teletel Server":-c:8764
     1:8766:-a:Server.arbo.:-i:127.0.0.1:-s:"Test Server":-n
-    0:8767:-a:Server.arbo_disabled.:-i:127.0.0.1:-s:"Test Server Disabled":-n
+    0:8766:-a:Server.arbo_disabled.:-i:127.0.0.1:-s:"Test Server Disabled":-n
 
