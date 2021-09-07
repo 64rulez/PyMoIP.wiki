@@ -3,7 +3,44 @@
 ***
 ## 1. Usage
 
-[To be completed]
+usage: __main__.py [-h] [--ws PORT] [--tcp PORT] [--display PORT] [-i IP]
+                   [-c URI] [-v URI] [-p PING] [-b PROTO] [-n SWITCH]
+                   [-g PATH] [-l PATH]
+
+Launch the PyMoIP gateway.
+
+Arguments:
+*  -h, --help            show this help message and exit
+*  --ws PORT             Specify a port for a WebSocket Server. (Default=9001)
+> Note : If no ws port is provided, no WS Server will be created.
+*  --tcp PORT            Specify a port for a TCP Server. (Default=9000)
+> Note : If no tcp port is provided, no TCP Server will be created.
+*  --display PORT        Specify a port for a TCP display Server. (Default=8999) 
+*  -i IP, --ip IP        Specify an IP address to listen to. (Default=0.0.0.0 (all @IPs))
+*  -c URI, --command URI
+                        Specify an URI for WS Gatewaylink to 'Télétel' command channel (default='ws://localhost:8764' for normal command channel)
+*  -v URI, --videotext URI
+                        Specify an URI to WS default videotext server (Default=ws://localhost:8765)
+*  -p PING, --interval PING
+                        Specify the ping interval to WS default videotext server (Default=None)
+*  -b PROTO, --subprotocols PROTO
+                        Specify subprotocols for WS default videotext server (Default=[])
+*  -n SWITCH, --nocommandchannel SWITCH
+                        Disable command channel
+*  -g PATH, --configpath PATH
+                        Path to configuration file (with a tailling '/') (must be RW, defaults to './Gateway/')
+*  -l PATH, --logpath PATH
+                        Path to log file (with a tailling '/') (must be RW, defaults to '/home/pi/dir/')
+
+
+It is recommended to launch PyMoIP programs [Gateway, Server] with the script 'startvdt.sh'.
+
+It is recommended to end PyMoIP programs [Gateway, Server] with the script 'stopvdt.sh'.
+
+It is recommended to restart PyMoIP programs [Gateway, Server] with the script 'restartvdt.sh'.
+
+[To be complemented]
+
 
 ## 2. Known bugs
 
@@ -37,7 +74,12 @@ While it's designed to work correctly (retries and so on), communication between
 
 Workaround : Restart both PyMoIP gateway and the Teletel server instance by a proper script (PyMoIP gateway first, followed by a small delay, then, the Teletel server instance)
 
-## 3. Parameter file
+## 3. Improvements/functionnalities planned : 
+
+- Redirection to Telnet Videotext servers
+- Simulate 1200bps
+
+## 4. Parameter file
 
 It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/dir' by exemple)
 
@@ -58,19 +100,19 @@ It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump,
 - Defaults to "~/dir/"
 - Read at each Gateway launch
 
-## 4. Glossary
+## 5. Glossary
 
 **Default videotext server** : Refers mostly to 'Teletel server instance'. This is the WebSocket videotext server that PyMoIP Gateway will contact and try to connect to the arriving user. It's defined by parameters in the command line.
 
-**Gateway** : Refers mostly to 'PyMoIP Gateway' program.
-
-**dump, logs & config folder** : Refers to a folder that keeps configuration, dump and logs files for PyMoIP.
+**Dump, logs & config folder** : Refers to a folder that keeps configuration, dump and logs files for PyMoIP.
 - This folder must be Read/Write and persistant (not cleared when host reboots)
 - Written data (and data write rate) to this folder should remain low but volume may increase in time
 - PyMoIP Gateway related files in this folder :
   * PyMoIP Gateway banned file : 'banned.json' (Note : This file is copied to '/tmp' folder by start script and copied back from '/tmp' folder by stop script. As a side effect, banned/unbanned @IP aren't kept in case of system crash, system shutdown, or unclean [CTRL+C, kill -9] stop of the gateway)
   * PyMoIP Gateway configuration file : 'GatewayConfig.json'
   * PyMoIP Gateway DumpData files : DumpData_<GatewayLaunchNumber>_<GatewayUserSessionNumber>.dmp files, created when option "DumpData" is true (Note : Not designed to go to '/tmp' folder but a risk to corrupt the filesystem)
+
+**Gateway** : Refers mostly to 'PyMoIP Gateway' program.
 
 **Teletel server instance** : Refers mostly to 'Default videotext server'. This WebSocket videotext server is supposed to be running PyMoIP Server and module_teletel.py, have a command channel port openned for direct communication with the Gateway and allow redirections.
 
