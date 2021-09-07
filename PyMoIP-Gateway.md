@@ -1,26 +1,41 @@
 
 # PyMoIP Gateway Wiki
 ***
-## 0. Prerequisites
+## 0. Prerequisites and setup
 
-* python3 3.7 or more
+### python3 3.7 or more
 
-pyserial module :
+> pyserial module :
 
     python3 -m pip install pyserial
 
-websockets module :
+> websockets module :
 
     python3 -m pip install 
 
-Recommended : Telnet (for display console)
+### Recommended : Telnet (for display console)
 
     sudo apt-get install telnet
 
+### Setup :
 
+- Create a 'BASEDIR' folder, such as '/home/pi/python/PyMoIP'
+- In 'BASEDIR' folder, create a 'Gateway' and a 'Gateway/util'folder
+- Copy the following files to 'BASEDIR'/Gateway
 
+    `__main__.py`
+    `GatewayServer.py`
+    `Session.py`
+- Copy the following files to 'BASEDIR'/Gateway/util
+
+    `biject.py`
+- If necessary, edit the following file in 'BASEDIR'/Gateway
+
+    `GatewayConfiguration.json`
 
 ## 1. Usage
+
+(from 'BASEDIR')
 
 usage: python3 -m Gateway [-h] [--ws PORT] [--tcp PORT] [--display PORT] [-i IP]
                    [-c URI] [-v URI] [-p PING] [-b PROTO] [-n SWITCH]
@@ -134,7 +149,7 @@ It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMo
 - Written data (and data write rate) to this folder should remain low but volume may increase in time
 - PyMoIP Gateway related files in this folder :
   * PyMoIP Gateway banned file : 'banned.json' (Note : This file is copied to '/tmp' folder by start script and copied back from '/tmp' folder by stop script. As a side effect, banned/unbanned @IP aren't kept in case of system crash, system shutdown, or unclean [CTRL+C, kill -9] stop of the gateway)
-  * PyMoIP Gateway configuration file : 'GatewayConfig.json' [possibly]
+  * PyMoIP Gateway configuration file : 'GatewayConfig.json' [possibly, or in 'BASEDIR'/Gateway]
   * PyMoIP Gateway log file : 'PyMoIP_gateway.log' (*)
   * PyMoIP Gateway DumpData files : DumpData_<GatewayLaunchNumber>_<GatewayUserSessionNumber>.dmp files, created when option "DumpData" is true (*)
 
