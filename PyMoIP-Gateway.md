@@ -39,7 +39,7 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 
 ## 3. Parameter file
 
-It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **logs & config folder** (IE : '/home/pi/dir' by exemple)
+It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/dir' by exemple)
 
 "GatewayExecCount": 5
 - Mandatory parameter
@@ -64,7 +64,7 @@ It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **logs 
 
 **Gateway** : Refers mostly to 'PyMoIP Gateway' program.
 
-**logs & config folder** : Refers to a folder that keeps configuration and logs files for PyMoIP.
+**dump, logs & config folder** : Refers to a folder that keeps configuration, dump and logs files for PyMoIP.
 - This folder must be Read/Write and persistant (not cleared when host reboots)
 - Written data (and data write rate) to this folder should remain low but volume may increase in time
 - PyMoIP Gateway related files in this folder :
