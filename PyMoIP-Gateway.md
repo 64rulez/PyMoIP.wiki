@@ -81,7 +81,7 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 
 ## 4. Parameter file
 
-It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/dir' by exemple)
+It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple)
 
 "GatewayExecCount": 5
 - Mandatory parameter
@@ -95,9 +95,9 @@ It's a simple JSON file named 'GatewayConfig.json' and located in PyMoIP **dump,
 - Read at each Gateway launch
 - Purpose : Activate the dump of all user inputs to keep full user trace (dumped data files in "DumpDataPath") [currently, only for Telnet users]
 
-"DumpDataPath": "~/dir/"
+"DumpDataPath": "~/PyMoIP_dir/"
 - Mandatory parameter when "DumpData"==true
-- Defaults to "~/dir/"
+- Defaults to "~/PyMoIP_dir/"
 - Read at each Gateway launch
 
 ## 5. Glossary
