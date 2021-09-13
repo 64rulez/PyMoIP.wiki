@@ -113,7 +113,9 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 - Redirection to Telnet Videotext servers
 - Simulate 1200bps
 
-## 4. Parameter file
+## 4. Parameter files
+
+### 4.1 GatewayConfig
 
 It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple) [but defaults to './Gateway/']
 
@@ -133,6 +135,14 @@ It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMo
 - Mandatory parameter when "DumpData"==true
 - Defaults to "~/PyMoIP_dir/Dumps/"
 - Read at each Gateway launch
+
+### 4.2 NeverBan
+
+It's a simple JSON file named 'neverbanned.json' that might be located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple) [but defaults to './Gateway/']
+
+Contains a list of @IP that will never be banned, such as :
+
+    {"192.168.168.1": "My router" , "199.199.199.199": "Friend on mine"}
 
 ## 5. Glossary
 
