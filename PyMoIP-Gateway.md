@@ -138,11 +138,11 @@ It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMo
 
 ### 4.2 NeverBan
 
-It's a simple JSON file named 'neverbanned.json' that might be located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple) [but defaults to './Gateway/']
+It's a simple optional JSON file named 'neverbanned.json' that might be located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple) [but defaults to './Gateway/']
 
 Contains a list of @IP that will never be banned, such as :
 
-    {"192.168.168.1": "My router" , "199.199.199.199": "Friend on mine"}
+    {"192.168.168.1": "My router" , "199.199.199.199": "Remote friend of mine"}
 
 ## 5. Glossary
 
