@@ -111,7 +111,8 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 ## 3. Improvements & functionnalities planned : 
 
 - Redirection to Telnet Videotext servers
-- Simulate 1200bps [implemented from 14/09/2021 - also fixes some 'end of redirection' buffering issues]
+- Simulate 1200bps (or whatever) throutput [implemented from 14/09/2021 - also fixes some 'end of redirection' buffering issues]
+Needs more parameterisation to be defined
 
 ## 4. Parameter files
 
