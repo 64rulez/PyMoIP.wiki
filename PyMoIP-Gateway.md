@@ -31,6 +31,7 @@
 - If necessary, edit the following file in 'BASEDIR'/Gateway
 
     `GatewayConfiguration.json`
+    `neverbanned.json`
 
 ## 1. Usage
 
