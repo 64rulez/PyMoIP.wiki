@@ -28,7 +28,7 @@
     `Session.py`
     `biject.py`
 
-- If necessary, edit the following file in 'BASEDIR'/Gateway
+- If necessary, edit the following files in 'BASEDIR'/Gateway
 
     `GatewayConfiguration.json`
     `neverbanned.json`
