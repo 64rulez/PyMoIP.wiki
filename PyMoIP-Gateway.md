@@ -108,7 +108,7 @@ While it's designed to work correctly (retries and so on), communication between
 
 Workaround : Restart both PyMoIP gateway and the Teletel server instance by a proper script (PyMoIP gateway first, followed by a small delay, then, the Teletel server instance)
 
-## 3. Improvements/functionnalities planned : 
+## 3. Improvements & functionnalities planned : 
 
 - Redirection to Telnet Videotext servers
 - Simulate 1200bps [implemented from 14/09/2021 - also fixes some 'end of redirection' buffering issues]
