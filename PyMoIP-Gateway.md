@@ -20,15 +20,14 @@
 ### Setup :
 
 - Create a 'BASEDIR' folder, such as '/home/pi/python/PyMoIP'
-- In 'BASEDIR' folder, create a 'Gateway' and a 'Gateway/util'folder
+- In 'BASEDIR' folder, create a 'Gateway' folder
 - Copy the following files to 'BASEDIR'/Gateway
 
     `__main__.py`
     `GatewayServer.py`
     `Session.py`
-- Copy the following files to 'BASEDIR'/Gateway/util
-
     `biject.py`
+
 - If necessary, edit the following file in 'BASEDIR'/Gateway
 
     `GatewayConfiguration.json`
@@ -111,7 +110,7 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 ## 3. Improvements/functionnalities planned : 
 
 - Redirection to Telnet Videotext servers
-- Simulate 1200bps
+- Simulate 1200bps [implemented from 14/09/2021 - also fixes some 'end of redirection' buffering issues]
 
 ## 4. Parameter files
 
@@ -119,15 +118,15 @@ Workaround : Restart both PyMoIP gateway and the Teletel server instance by a pr
 
 It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMoIP **dump, logs & config folder** (IE : '/home/pi/PyMoIP_dir' by exemple) [but defaults to './Gateway/']
 
-"GatewayExecCount": 5
+"GatewayExecCount": 0
 - Mandatory parameter
 - If empty/unfoundable .json file, will start count at zero
 - Read and incremented at each Gateway launch
 - Purpose : Count Gateway launches in order to keep dumped data files with unique file names
 
-"DumpData": true
+"DumpData": false
 - Optionnal parameter
-- Defaults to false
+- Defaults to false, may be set to true
 - Read at each Gateway launch
 - Purpose : Activate the dump of all user inputs to keep full user trace (dumped data files in "DumpDataPath") [currently, only for Telnet users]
 
@@ -135,6 +134,18 @@ It's a simple JSON file named 'GatewayConfig.json' that might be located in PyMo
 - Mandatory parameter when "DumpData"==true
 - Defaults to "~/PyMoIP_dir/Dumps/"
 - Read at each Gateway launch
+
+"LimitTcpSpeed": 1.2
+- Optionnal parameter
+- Defaults to 0, may be set to a float value (1.2 for 1200 bps, 9.6 for 9600 bps)
+- Read at each Gateway launch
+- Purpose : Limit output videotext speed. Also, permit the cancellation of output buffers when the user presses Local/Line to end a redirected session
+
+"LimitWsSpeed": 1.2
+- Optionnal parameter
+- Defaults to 0, may be set to a float value (1.2 for 1200 bps, 9.6 for 9600 bps)
+- Read at each Gateway launch
+- Purpose : Limit output videotext speed. Also, permit the cancellation of output buffers when the user presses Local/Line to end a redirected session
 
 ### 4.2 NeverBan
 
