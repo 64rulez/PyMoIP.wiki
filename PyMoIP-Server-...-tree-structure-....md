@@ -1,4 +1,4 @@
-# Currently, it does not exist any proper documentation about detailled PyMoIP operation but those pages may help.
+# Currently, it does not exist any proper documentation about detailled PyMoIP operation but those pages may help to define the tree structure of a server (arbo).
 
 ### Go to [teletel.org](http://teletel.org/index-teletel.html).
 
