@@ -2,11 +2,11 @@
 
 ### Go to [teletel.org](http://teletel.org/index-teletel.html).
 
-You will start a Minitel emulator and reach Teletel.org's Minitel portal 
+You will start a Minitel emulator and reach Teletel.org's Minitel portal.
 
 ![image](https://user-images.githubusercontent.com/26313293/205964004-1aebeb2d-cb47-46f3-ab23-203a2d21a37b.png)
 
-Press/Click the help key [GUIDE]
+Press/Click the help key [GUIDE] to enter MGS internal service.
 
 ![image](https://user-images.githubusercontent.com/26313293/205964872-13ac025e-3b89-40db-a1e8-d3058f9885cf.png)
 
